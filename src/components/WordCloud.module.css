@@ -1,0 +1,35 @@
+.background {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.word {
+  position: absolute;
+  font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+  font-weight: 300;
+  color: var(--ink);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity, left, top;
+  /* Fly-in transition */
+  transition:
+    left 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+    top 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 1.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Once settled, JS controls position — disable left/top transition */
+.orbiting {
+  transition: opacity 0.4s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word {
+    transition: opacity 0.3s ease;
+  }
+}
